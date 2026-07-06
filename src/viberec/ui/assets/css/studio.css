@@ -1,0 +1,319 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    /* justify-content: center; */
+    flex-direction: column;
+    align-items: flex-start;  /* Align to the top */
+    min-height: 100vh;
+
+    background-image: url('/assets/img/background.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Header styling with logo, logo text, and logout button */
+#header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed;
+    top: 15px;
+    left: 20px;
+    right: 20px;
+    z-index: 1000;
+}
+
+#logo {
+    border: 5px solid #eee;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    object-fit: cover;
+    width: 60px;
+    height: 60px;
+    margin-right: 10px;
+}
+
+#logo-text {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff5c8d;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#username {
+    color: #fff;
+    font-weight: 600;
+    margin-right: 12px;
+    text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+}
+
+.logout-btn {
+    text-align: right;
+    background-color: #ff5c8d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.logout-btn:hover {
+    background-color: #ff3c69;
+}
+
+/* Main content area */
+#main-content {
+    margin-top: 5vh;
+    padding: 20px;
+    width: 70vw;
+    margin-left: auto;
+    margin-right: auto;
+    opacity: 0.9;
+}
+
+/* Recommended videos section */
+#your-interests {
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    width: 100%;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#your-interests h2 {
+    font-size: 1.8rem;
+    margin: 0;
+}
+
+#interests-header {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 24px;
+}
+
+#interests-body {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 2vw;
+}
+
+#canvas-container {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+#history-vid {
+    flex: 1;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.video-cover {
+    width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* 楂樼骇鎸夐挳鏍峰紡 */
+.video-btn {
+    background: linear-gradient(45deg, #6a11cb, #2575fc); /* 娓愬彉鑹诧細绱壊鍒拌摑鑹?*/
+    color: white;
+    font-size: 18px;  /* 澧炲ぇ瀛椾綋 */
+    padding: 15px 30px;  /* 澧炲ぇ鍐呰竟璺濓紝鎸夐挳鏇村ぇ */
+    margin: 0 10px;
+    border: none;
+    border-radius: 40px;  /* 鏇村渾娑︾殑鎸夐挳杈圭紭 */
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;  /* 骞虫粦杩囨浮 */
+}
+
+/* 鎮仠鏁堟灉 */
+.video-btn:hover {
+    background: linear-gradient(45deg, #ff007f, #9c27b0);  /* 鎮仠鏃舵笎鍙樿壊锛氱矇鑹插埌绱壊 */
+    transform: scale(1.15);  /* 鏀惧ぇ鏁堟灉锛屾寜閽洿澶?*/
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);  /* 闃村奖鏁堟灉鏇村己 */
+}
+
+/* 鎸夐挳鐨勫厜鏅曟晥鏋?*/
+.video-btn::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 350%;
+    height: 350%;
+    background: linear-gradient(45deg, #ff007f, #9c27b0, #ff007f);  /* 绮夎壊鍒扮传鑹茬殑娓愬彉鍏夋檿 */
+    border-radius: 50%;
+    transition: all 0.8s ease;
+    transform: translate(-50%, -50%) scale(0);
+    z-index: 0;
+}
+
+/* 鎮仠鏃跺厜鏅曟晥鏋滃睍寮€ */
+.video-btn:hover::before {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.5;  /* 鏇村己鐨勫厜鏅曟晥鏋?*/
+}
+
+/* 鎸夐挳鏂囧瓧鍦ㄦ偓鍋滄椂浣嶄簬鍏夋檿涔嬩笂 */
+.video-btn span {
+    position: relative;
+    z-index: 1;
+}
+
+#button-container {
+    display: flex;
+    justify-content: center;  /* 纭繚鎸夐挳灞呬腑 */
+    gap: 10vw;  /* 鎸夐挳涔嬮棿鐨勯棿璺?*/
+    margin-top: 20vh;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* Avatar container */
+#avatar-container {
+    width: 40px;  /* 鍙互鏍规嵁闇€瑕佽皟鏁村ぇ灏?*/
+    height: 40px;  /* 涓庡搴︿繚鎸佷竴鑷?*/
+    border-radius: 50%;  /* 鍦嗗舰 */
+    overflow: hidden;  /* 閬垮厤鍥剧墖婧㈠嚭 */
+    margin-right: 10px;  /* 鎸夐挳涓庡ご鍍忎箣闂寸殑闂磋窛 */
+    border: 2px solid #ff5c8d;  /* 杈规棰滆壊 */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);  /* 闃村奖鏁堟灉 */
+    transition: all 0.3s ease;  /* 涓鸿竟妗嗗拰闃村奖澧炲姞杩囨浮鏁堟灉 */
+}
+
+/* Avatar image */
+#avatar {
+    width: 100%;  /* 璁╁浘鐗囧～婊″鍣?*/
+    height: 100%;  /* 淇濇寔鍥剧墖鐨勯珮搴︿笌瀹藉害涓€鑷?*/
+    object-fit: cover;  /* 纭繚鍥剧墖濉厖鍦嗗舰鍖哄煙 */
+}
+
+/* Hover effect: 澧炲姞杈规鐨勪寒搴﹀拰闃村奖 */
+#avatar-container:hover {
+    border: 3px solid #ff3c69;  /* 榧犳爣鎮仠鏃舵敼鍙樿竟妗嗛鑹?*/
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);  /* 澧炲己闃村奖鏁堟灉 */
+}
+
+#interest-canvas {
+    width: 25vw;                 /* 瀹藉害璁句负瑙嗗彛瀹藉害鐨?5% */
+    height: 30vh;                /* 楂樺害璁句负瑙嗗彛楂樺害鐨?0% */
+    margin: 0 auto;              /* 灞呬腑鏄剧ず */
+    border-radius: 20px;         /* 鍔犲ぇ鍦嗚鍗婂緞锛屼娇鍏舵洿鏌斿拰 */
+    border: 2px solid #ccc;     /* 杈规 */
+    background: linear-gradient(135deg, #ff7a18, #af002d); /* 鑳屾櫙娓愬彉 */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* 澧炲姞闃村奖锛屾彁鍗囩珛浣撴劅 */
+    padding: 10px;               /* 鍐呰竟璺濓紝閬垮厤鏍囩闈犺繎杈规 */
+    overflow: hidden;            /* 闃叉鏍囩婧㈠嚭 */
+    position: relative;          /* 璁剧疆瀹氫綅 */
+    display: block;              /* 纭繚鏄潡绾у厓绱?*/
+    transition: transform 0.3s ease; /* 娣诲姞榧犳爣鎮仠鏃剁殑杩囨浮鏁堟灉 */
+}
+
+#interest-canvas:hover {
+    transform: scale(1.05);      /* 榧犳爣鎮仠鏃讹紝杞诲井鏀惧ぇ */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3); /* 榧犳爣鎮仠鏃跺鍔犻槾褰?*/
+}
+
+#interest-tags li {
+    user-select: none; /* 绂佹閫変腑鏂囨湰 */
+    -webkit-user-select: none; /* 绂佺敤Webkit娴忚鍣ㄤ腑鐨勯€夋嫨 */
+}
+
+
+/* 寮圭獥鍜岃挋鐗堢殑鍩虹鏍峰紡 */
+.modal {
+    display: none; /* 榛樿闅愯棌 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 700px;
+    width: 80%;
+    text-align: center;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.overlay {
+    display: none; /* 榛樿闅愯棌 */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 999;
+}
+
+/* 鍔犺浇鍔ㄧ敾鏍峰紡 */
+.loader {
+    margin-top: 30px;
+    width: 60px;
+    height: 60px;
+    border: 10px solid rgba(255, 255, 255, 0.1);
+    border-top: 10px solid #ff7a18; /* 绾㈣壊娓愬彉 */
+    border-radius: 50%;
+    animation: rotate 1.5s linear infinite, pulse 1.5s ease-in-out infinite; /* 鏃嬭浆鍜岄棯鐑佸姩鐢?*/
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* 鏃嬭浆鍔ㄧ敾 */
+@keyframes rotate {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* 闂儊鏁堟灉 */
+@keyframes pulse {
+    0%, 100% { box-shadow: 0 0 10px 5px rgba(255, 122, 24, 0.6); }
+    50% { box-shadow: 0 0 20px 10px rgba(255, 122, 24, 1); }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
